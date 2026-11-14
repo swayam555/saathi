@@ -1,0 +1,9 @@
+ASHA VERMA
+Backend engineer, Bengaluru
+
+Experience
+- Razorpay (2021 to now): Senior Software Engineer. Led the payouts reconciliation service in Go; cut failed settlements by 38%.
+- Swiggy (2018 to 2021): Software Engineer. Built the delivery-ETA service in Java and Kafka.
+
+Skills: Go, Java, Kafka, PostgreSQL, Redis, Kubernetes
+Education: B.Tech Computer Science, NIT Trichy, 2018

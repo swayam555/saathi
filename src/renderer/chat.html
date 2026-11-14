@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:">
+<title>Saathi answers</title>
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="../../node_modules/katex/dist/katex.min.css">
+<style>
+  body { padding: 4px; }
+  #root { display: flex; flex-direction: column; max-height: 632px; border-radius: var(--radius); background: var(--glass-strong);
+    border: 1px solid var(--line-strong); box-shadow: 0 1px 3px rgba(0,0,0,.35); overflow: hidden; }
+  .bar { display: flex; align-items: center; gap: 6px; padding: 8px 8px 6px; flex-wrap: nowrap; }
+  .chip { height: 28px; padding: 0 10px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,.04);
+    display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 12.5px; font-weight: 500; }
+  .chip:hover { background: rgba(255,255,255,.10); }
+  .chip.primary { background: linear-gradient(135deg, rgba(124,156,255,.28), rgba(167,139,250,.28)); border-color: rgba(124,156,255,.45); }
+  .chip:disabled { opacity: .45; cursor: default; }
+  .spacer { flex: 1; }
+  .toggle { height: 28px; min-width: 28px; padding: 0 8px; border-radius: 8px; color: var(--muted); display: inline-flex; align-items: center; gap: 5px; font-size: 12px; }
+  .toggle:hover { background: rgba(255,255,255,.08); color: var(--text); }
+  .toggle.on { color: #dbe4ff; background: rgba(124,156,255,.16); }
+  .tabs { display: flex; gap: 2px; padding: 0 10px; border-bottom: 1px solid var(--line); }
+  .tab { padding: 6px 10px 7px; font-size: 12px; color: var(--muted); border-bottom: 2px solid transparent; }
+  .tab.on { color: var(--text); border-color: var(--accent); }
+  .tab .n { font-variant-numeric: tabular-nums; opacity: .7; }
+  #content { flex: 1; overflow-y: auto; padding: 4px 14px 8px; min-height: 0; }
+  #content:empty { display: none; }
+  .turn { padding: 10px 0 8px; border-bottom: 1px solid var(--line); }
+  .turn:last-child { border-bottom: 0; }
+  .q { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; margin-bottom: 6px; }
+  .q .label { color: #c9d2ff; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 330px; }
+  .badge { font-size: 11px; padding: 1px 7px; border-radius: 9px; background: rgba(255,255,255,.07); color: var(--muted); }
+  .q .copy-answer { margin-left: auto; font-size: 11.5px; color: var(--muted); padding: 2px 6px; border-radius: 6px; }
+  .q .copy-answer:hover { color: var(--text); background: rgba(255,255,255,.08); }
+  .thinking { display: inline-flex; gap: 4px; padding: 6px 0; }
+  .thinking span { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); animation: blink 1.2s infinite; }
+  .thinking span:nth-child(2) { animation-delay: .2s; } .thinking span:nth-child(3) { animation-delay: .4s; }
+  @keyframes blink { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+  .err { color: #fecaca; background: rgba(248,113,113,.10); border: 1px solid rgba(248,113,113,.3); padding: 8px 10px; border-radius: 8px; user-select: text; }
+  .line { display: flex; gap: 8px; padding: 4px 0; user-select: text; line-height: 1.45; }
+  .who { flex: none; font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 6px; height: fit-content; margin-top: 1px; }
+  .who.me { background: rgba(52,211,153,.15); color: #a7f3d0; }
+  .who.them { background: rgba(167,139,250,.16); color: #ddd6fe; }
+  .ts { color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; flex: none; margin-top: 2px; }
+  .empty { color: var(--muted); padding: 14px 0; text-align: center; font-size: 12.5px; }
+  .input { display: flex; align-items: flex-end; gap: 6px; padding: 8px; border-top: 1px solid var(--line); }
+  textarea { flex: 1; resize: none; border: 1px solid var(--line); background: rgba(255,255,255,.05); color: var(--text); border-radius: 10px;
+    padding: 8px 10px; font: inherit; line-height: 1.4; max-height: 110px; min-height: 36px; overflow-y: hidden; user-select: text; }
+  textarea::placeholder { color: #7d8492; }
+  .send { height: 36px; width: 36px; border-radius: 10px; background: var(--accent); color: #0b1020; display: inline-flex; align-items: center; justify-content: center; }
+  .send.stop { background: rgba(248,113,113,.85); }
+  .mode { -webkit-app-region: no-drag; height: 28px; max-width: 120px; border-radius: 8px; border: 1px solid var(--line); background: rgba(255,255,255,.04); color: var(--muted); font: inherit; font-size: 12px; padding: 0 4px; }
+  .mode option { background: #1b1e25; color: var(--text); }
+</style>
+</head>
+<body>
+<div id="root">
+  <div class="bar">
+    <button class="chip primary" data-action="assist" title="Help with what's happening now (Ctrl+Enter with an empty box)">
+      <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l1.6 4.4L14 7l-4.4 1.6L8 13l-1.6-4.4L2 7l4.4-1.6z"/></svg>Assist</button>
+    <button class="chip" data-action="say">What should I say?</button>
+    <button class="chip" data-action="followup">Follow-up questions</button>
+    <button class="chip" data-action="recap">Recap</button>
+    <span class="spacer"></span>
+    <button class="toggle" id="screen" title="Screen context: attach a screenshot to each question">
+      <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5"/><path d="M5.5 14h5M8 11.5V14"/></svg></button>
+    <button class="toggle" id="smart" title="Smart mode: deeper reasoning for code and hard problems (slower)">Smart</button>
+    <button class="toggle" id="close" title="Hide panel (Ctrl+\ hides everything)" aria-label="Hide panel">
+      <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6l4 4 4-4"/></svg></button>
+  </div>
+  <div class="tabs" id="tabs" hidden>
+    <button class="tab on" data-tab="answers">Answers</button>
+    <button class="tab" data-tab="transcript">Transcript <span class="n" id="nLines"></span></button>
+  </div>
+  <div id="content"></div>
+  <div class="input">
+    <select class="mode" id="mode" title="Mode: your custom instructions and files"></select>
+    <textarea id="q" rows="1" placeholder="Ask about your screen or conversation, or Ctrl ↵ for Assist"></textarea>
+    <button class="send" id="send" title="Send (Ctrl+Enter)" aria-label="Send">
+      <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><path d="M2 8l11-5-3.5 11-2-4.5z"/></svg></button>
+  </div>
+</div>
+<script src="../../node_modules/marked/lib/marked.umd.js"></script>
+<script src="../../node_modules/dompurify/dist/purify.min.js"></script>
+<script src="../../node_modules/katex/dist/katex.min.js"></script>
+<script src="markdown.js"></script>
+<script src="chat.js"></script>
+</body>
+</html>

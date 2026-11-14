@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'">
+<title>Saathi</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  body { padding: 4px; }
+  .pill { height: 48px; display: flex; align-items: center; gap: 4px; padding: 0 6px 0 4px; border-radius: 24px;
+    background: var(--glass); border: 1px solid var(--line-strong); box-shadow: 0 1px 3px rgba(0,0,0,.35); }
+  .grip { -webkit-app-region: drag; display: flex; align-items: center; gap: 7px; padding: 0 6px 0 4px; height: 100%; cursor: grab; }
+  .grip img { width: 30px; height: 30px; border-radius: 9px; -webkit-user-drag: none; }
+  .btn { -webkit-app-region: no-drag; height: 34px; display: inline-flex; align-items: center; gap: 6px; padding: 0 11px; border-radius: 17px; white-space: nowrap; }
+  .btn:hover { background: rgba(255,255,255,.08); }
+  .listen { background: rgba(124,156,255,.16); color: #dbe4ff; font-weight: 600; }
+  .listen:hover { background: rgba(124,156,255,.26); }
+  .listen.on { background: rgba(248,113,113,.16); color: #fecaca; }
+  .listen.on:hover { background: rgba(248,113,113,.26); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  .listen.on .dot { background: var(--bad); border-radius: 2px; }
+  .timer { font-variant-numeric: tabular-nums; font-weight: 500; color: var(--muted); }
+  .ask { font-weight: 600; }
+  .ask kbd { margin-left: 2px; }
+  .square { width: 34px; padding: 0; justify-content: center; color: var(--muted); }
+  .square:hover { color: var(--text); }
+  .vu { display: none; gap: 3px; align-items: center; -webkit-app-region: no-drag; padding: 0 2px; }
+  .on-air .vu { display: inline-flex; }
+  .vu span { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.18); transition: background .15s, transform .15s; }
+  .vu span.live { background: var(--good); transform: scale(1.25); }
+  .vu span.them.live { background: var(--accent-2); }
+</style>
+</head>
+<body>
+  <div class="pill" id="pill">
+    <div class="grip" title="Drag to move (Ctrl+arrow keys also move it)"><img src="../../assets/saathi.png" alt="Saathi"></div>
+    <button class="btn listen" id="listen" title="Start listening (Ctrl+Shift+\)"><span class="dot"></span><span id="listenLabel">Listen</span></button>
+    <span class="timer" id="timer" hidden>00:00</span>
+    <span class="vu" title="Green: your microphone hears speech. Violet: the computer is playing speech."><span class="me" id="vuMe"></span><span class="them" id="vuThem"></span></span>
+    <button class="btn ask" id="ask" title="Open the answer panel (Ctrl+Enter asks)">Ask <kbd>Ctrl ↵</kbd></button>
+    <button class="btn square" id="dash" title="Dashboard: sessions, notes, modes, settings" aria-label="Open dashboard">
+      <svg class="icon" viewBox="0 0 16 16" fill="currentColor"><rect x="1.5" y="1.5" width="5.5" height="5.5" rx="1.5"/><rect x="9" y="1.5" width="5.5" height="5.5" rx="1.5"/><rect x="1.5" y="9" width="5.5" height="5.5" rx="1.5"/><rect x="9" y="9" width="5.5" height="5.5" rx="1.5"/></svg>
+    </button>
+    <button class="btn square" id="hide" title="Hide (Ctrl+\)" aria-label="Hide overlay">
+      <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+    </button>
+  </div>
+  <script src="control.js"></script>
+</body>
+</html>

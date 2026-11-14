@@ -1,0 +1,18 @@
+#!/usr/bin/env node
+// Stand-in for gsettings in the e2e tests: keeps values in $SAATHI_FAKE_GSETTINGS (JSON).
+// Supports the calls Saathi makes: get, set, reset-recursively.
+const fs = require('node:fs');
+const file = process.env.SAATHI_FAKE_GSETTINGS;
+const db = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {};
+const [cmd, schema, key, value] = process.argv.slice(2);
+if (cmd === 'get') {
+  const v = db[`${schema} ${key}`];
+  console.log(v ?? (key === 'custom-keybindings' ? '@as []' : "''"));
+} else if (cmd === 'set') {
+  // store like gsettings prints: strings quoted, arrays as given
+  db[`${schema} ${key}`] = value.startsWith('[') ? value : `'${value}'`;
+  fs.writeFileSync(file, JSON.stringify(db, null, 1));
+} else if (cmd === 'reset-recursively') {
+  for (const k of Object.keys(db)) if (k.startsWith(`${schema} `)) delete db[k];
+  fs.writeFileSync(file, JSON.stringify(db, null, 1));
+} else { console.error(`fake gsettings: unsupported ${cmd}`); process.exit(1); }

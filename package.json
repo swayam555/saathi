@@ -1,0 +1,25 @@
+{
+  "name": "saathi",
+  "version": "1.0.0",
+  "description": "Saathi: a real-time AI meeting copilot for Linux (overlay, live transcript, screen-aware answers, notes)",
+  "main": "src/main/main.js",
+  "type": "commonjs",
+  "license": "MIT",
+  "scripts": {
+    "start": "bin/saathi",
+    "test": "node --test tests/unit/*.test.js",
+    "test:e2e": "tests/run_isolated.sh",
+    "test:all": "npm test && tests/run_isolated.sh tests/e2e/app.spec.js"
+  },
+  "dependencies": {
+    "dompurify": "^3.4.17",
+    "electron": "^45.1.0",
+    "katex": "^0.19.1",
+    "marked": "^18.1.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.64.1"
+  },
+  "productName": "Saathi",
+  "desktopName": "saathi.desktop"
+}

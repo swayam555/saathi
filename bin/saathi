@@ -1,0 +1,10 @@
+#!/bin/bash
+# Saathi launcher. `saathi` opens it; `saathi --assist|--say|--toggle|--session|--dashboard|--quit`
+# sends a command to the running app (this is what the GNOME shortcuts call).
+HERE="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
+# VS Code's snap leaks GTK paths that break Electron's file dialogs and system Python.
+for v in $(env | grep -oE '^[A-Z_]+_VSCODE_SNAP_ORIG'); do
+  o=${v%_VSCODE_SNAP_ORIG}; val="${!v}"; if [ -z "$val" ]; then unset "$o"; else export "$o=$val"; fi; unset "$v"
+done
+unset GSETTINGS_SCHEMA_DIR GTK_EXE_PREFIX GTK_PATH GIO_MODULE_DIR GTK_IM_MODULE_FILE LOCPATH
+exec "$HERE/node_modules/electron/dist/electron" "$HERE" --ozone-platform=x11 "$@"

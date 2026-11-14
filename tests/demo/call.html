@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Video call</title>
+<!-- A plain mock video call used as the backdrop of the demo recording (tests/demo/record.sh). -->
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100vh; background: #1b1d22; color: #e8eaed; font: 15px/1.4 "Ubuntu", sans-serif; display: flex; flex-direction: column; }
+  header { height: 44px; display: flex; align-items: center; padding: 0 18px; gap: 10px; color: #b4b8bf; font-size: 14px; }
+  header .rec { width: 9px; height: 9px; border-radius: 50%; background: #ef4444; }
+  main { flex: 1; display: grid; grid-template-columns: 1fr 300px; gap: 12px; padding: 0 14px 12px; min-height: 0; }
+  .share { background: #fff; color: #111; border-radius: 12px; padding: 150px 60px 0; font: 23px/1.6 sans-serif; position: relative; }
+  .share h1 { font-size: 22px; color: #666; margin: 0 0 10px; }
+  .share .tag { position: absolute; left: 14px; bottom: 74px; font: 12px sans-serif; background: rgba(0,0,0,.65); color: #fff; padding: 3px 8px; border-radius: 6px; }
+  .tiles { display: flex; flex-direction: column; gap: 12px; }
+  .tile { flex: 1; border-radius: 12px; background: #2b2f37; position: relative; display: flex; align-items: center; justify-content: center; }
+  .tile.talk { box-shadow: 0 0 0 3px #60a5fa inset; }
+  .av { width: 92px; height: 92px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: 600; }
+  .tile .n { position: absolute; left: 12px; bottom: 10px; font-size: 13px; }
+  footer { height: 64px; display: flex; align-items: center; justify-content: center; gap: 14px; }
+  footer span { width: 44px; height: 44px; border-radius: 50%; background: #3a3e47; display: inline-block; }
+  footer span.end { width: 64px; border-radius: 22px; background: #dc2626; }
+  #cap { position: fixed; left: 50%; bottom: 74px; transform: translateX(-50%); max-width: 900px; background: rgba(15,17,21,.92); border: 1px solid rgba(124,156,255,.5);
+         color: #fff; padding: 10px 18px; border-radius: 10px; font-size: 17px; text-align: center; display: none; }
+  #cap b { color: #a5b4fc; }
+</style></head>
+<body>
+  <header><span class="rec"></span> Interview: Backend Engineer · 00:00 <span style="flex:1"></span> 2 people</header>
+  <main>
+    <div class="share">
+      <h1>Question 4 of 10</h1>
+      <p>A train travels 240 km in 3 hours, then 180 km in 2 hours.<br>What is its average speed for the whole journey, in km/h?</p>
+      <p>(A) 80 &nbsp;&nbsp; (B) 84 &nbsp;&nbsp; (C) 85 &nbsp;&nbsp; (D) 90</p>
+      <span class="tag">Interviewer is presenting</span>
+    </div>
+    <div class="tiles">
+      <div class="tile" id="them"><div class="av" style="background:#7c3aed">N</div><span class="n">Neha (Interviewer)</span></div>
+      <div class="tile" id="me"><div class="av" style="background:#059669">A</div><span class="n">You</span></div>
+    </div>
+  </main>
+  <footer><span></span><span></span><span></span><span class="end"></span></footer>
+  <div id="cap"></div>
+  <script>
+    // the demo script calls this to show what is happening
+    window.caption = (html) => { const c = document.getElementById('cap'); c.innerHTML = html; c.style.display = html ? 'block' : 'none'; };
+  </script>
+</body></html>
